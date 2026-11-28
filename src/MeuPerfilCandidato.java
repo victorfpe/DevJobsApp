@@ -14,7 +14,42 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
      */
     public MeuPerfilCandidato() {
         initComponents();
+         configurarRolagem();
+ }
+    
+
+
+private void configurarRolagem() {
+
+    // Configurar o limite da rolagem
+    jScrollBar1.setValues(0, 982, 0, 1300);
+
+    jScrollBar1.setUnitIncrement(20);
+    jScrollBar1.setBlockIncrement(100);
+
+    java.awt.Component[] componentes = jPanel2.getComponents();
+
+    java.awt.Point[] posicoes = new java.awt.Point[componentes.length];
+
+    // Guardar a posição original dos componentes
+    for (int i = 0; i < componentes.length; i++) {
+        posicoes[i] = componentes[i].getLocation();
     }
+
+    // Movimentar todos os componentes, inclusive a barra
+    jScrollBar1.addAdjustmentListener(e -> {
+
+        int valor = e.getValue();
+
+        for (int i = 0; i < componentes.length; i++) {
+
+            componentes[i].setLocation(
+                posicoes[i].x,
+                posicoes[i].y - valor
+            );
+        }
+    });
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -26,6 +61,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel2 = new javax.swing.JPanel();
+        jScrollBar1 = new javax.swing.JScrollBar();
         jLogo = new javax.swing.JLabel();
         jmensagemlogo = new javax.swing.JLabel();
         SairBotao = new javax.swing.JButton();
@@ -116,6 +152,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
         jPanel2.setMinimumSize(new java.awt.Dimension(1300, 982));
         jPanel2.setPreferredSize(new java.awt.Dimension(1300, 982));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel2.add(jScrollBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 80, -1, 1220));
 
         jLogo.setFont(new java.awt.Font("Ubuntu", 1, 20)); // NOI18N
         jLogo.setForeground(new java.awt.Color(180, 200, 220));
@@ -140,7 +177,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
                 SairBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(SairBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 130, 50));
+        jPanel2.add(SairBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 140, 50));
 
         InicioBotao.setBackground(new java.awt.Color(12, 50, 111));
         InicioBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -152,7 +189,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
                 InicioBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 130, 50));
+        jPanel2.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 140, 50));
 
         VagasBotao.setBackground(new java.awt.Color(12, 50, 111));
         VagasBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -164,7 +201,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
                 VagasBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 130, 50));
+        jPanel2.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 140, 50));
 
         MeuPerflBotao.setBackground(new java.awt.Color(12, 50, 111));
         MeuPerflBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -176,14 +213,14 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
                 MeuPerflBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 130, 50));
+        jPanel2.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 140, 50));
 
         jAlterarFoto.setBackground(new java.awt.Color(19, 81, 180));
         jAlterarFoto.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Ubuntu", 1, 22)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(220, 230, 240));
-        jLabel3.setText("Perfil ");
+        jLabel3.setText("# Candidato");
         jAlterarFoto.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 30));
 
         jLabel4.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
@@ -481,18 +518,15 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
             .addGroup(jPainelFundoLayout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPainelFundoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 822, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPainelFundoLayout.createSequentialGroup()
-                        .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())))
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 822, Short.MAX_VALUE)))
         );
         jPainelFundoLayout.setVerticalGroup(
             jPainelFundoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPainelFundoLayout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 898, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 916, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jPanel2.add(jPainelFundo, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, 820, 1220));
@@ -501,21 +535,13 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 988, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 976, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 999, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 2500, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 1296, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(1198, Short.MAX_VALUE)))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 1296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 1204, Short.MAX_VALUE))
         );
 
         pack();
@@ -942,6 +968,7 @@ public class MeuPerfilCandidato extends javax.swing.JFrame {
     private javax.swing.JLabel jPerfil;
     private javax.swing.JLabel jProfissional;
     private javax.swing.JScrollPane jResumo;
+    private javax.swing.JScrollBar jScrollBar1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;

@@ -693,10 +693,10 @@ java.awt.Font logo = new java.awt.Font(
         botao.setFocusPainted(false);
     }
 
-    InicioBotao.setBackground(azulEscuro);
-    VagasBotao.setBackground(azulEscuro);
-    MeuPerflBotao.setBackground(azul);
-    SairBotao.setBackground(azulEscuro);
+   InicioBotao.setBackground(azul);
+VagasBotao.setBackground(azulEscuro);
+MeuPerflBotao.setBackground(azulEscuro);
+SairBotao.setBackground(azulEscuro);
 
     // CABEÇALHO PRINCIPAL
     jLabel3.setFont(new java.awt.Font(

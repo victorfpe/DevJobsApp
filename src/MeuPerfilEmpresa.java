@@ -12,10 +12,45 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
     /**
      * Creates new form MeuPerfilEmpresa
      */
-    public MeuPerfilEmpresa() {
-        initComponents();
+public MeuPerfilEmpresa() {
+    initComponents();
+    configurarRolagem();
+}
+
+private void configurarRolagem() {
+
+    jScrollBar1.setValues(0, 982, 0, 2000);
+
+    jScrollBar1.setUnitIncrement(20);
+    jScrollBar1.setBlockIncrement(100);
+
+    java.awt.Component[] componentes = jPanel7.getComponents();
+
+    java.awt.Point[] posicoes = new java.awt.Point[componentes.length];
+
+    // Guardar as posições originais
+    for (int i = 0; i < componentes.length; i++) {
+        posicoes[i] = componentes[i].getLocation();
     }
 
+    // Movimentar os componentes ao rolar
+    jScrollBar1.addAdjustmentListener(e -> {
+
+        int valor = e.getValue();
+
+        for (int i = 0; i < componentes.length; i++) {
+
+            if (componentes[i] != jScrollBar1) {
+
+                componentes[i].setLocation(
+                    posicoes[i].x,
+                    posicoes[i].y - valor
+                );
+            }
+        }
+    });
+}
+ 
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -89,13 +124,14 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
         jTexto1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         TextDescricao = new javax.swing.JTextArea();
+        jScrollBar1 = new javax.swing.JScrollBar();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel7.setBackground(new java.awt.Color(12, 50, 111));
-        jPanel7.setMaximumSize(new java.awt.Dimension(1300, 2500));
-        jPanel7.setMinimumSize(new java.awt.Dimension(1300, 2500));
-        jPanel7.setPreferredSize(new java.awt.Dimension(1300, 2500));
+        jPanel7.setMaximumSize(new java.awt.Dimension(991, 1005));
+        jPanel7.setMinimumSize(new java.awt.Dimension(991, 1005));
+        jPanel7.setPreferredSize(new java.awt.Dimension(820, 920));
         jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLogo5.setFont(new java.awt.Font("Ubuntu", 1, 20)); // NOI18N
@@ -106,7 +142,7 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
         jmensagemlogo5.setFont(new java.awt.Font("Ubuntu", 0, 10)); // NOI18N
         jmensagemlogo5.setForeground(new java.awt.Color(180, 200, 220));
         jmensagemlogo5.setText("<html>Conectando talentos<br>ao futuro da tecnologia</html>");
-        jPanel7.add(jmensagemlogo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 160, 40));
+        jPanel7.add(jmensagemlogo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 140, 40));
 
         SairBotao5.setBackground(new java.awt.Color(19, 81, 180));
         SairBotao5.setForeground(new java.awt.Color(255, 255, 255));
@@ -121,7 +157,7 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
                 SairBotao5ActionPerformed(evt);
             }
         });
-        jPanel7.add(SairBotao5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 130, 50));
+        jPanel7.add(SairBotao5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 140, 50));
 
         InicioBotao.setBackground(new java.awt.Color(12, 50, 111));
         InicioBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -133,7 +169,7 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
                 InicioBotaoActionPerformed(evt);
             }
         });
-        jPanel7.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 130, 50));
+        jPanel7.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 140, 50));
 
         VagasBotao.setBackground(new java.awt.Color(12, 50, 111));
         VagasBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -145,7 +181,7 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
                 VagasBotaoActionPerformed(evt);
             }
         });
-        jPanel7.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 130, 50));
+        jPanel7.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 140, 50));
 
         MeuPerflBotao.setBackground(new java.awt.Color(12, 50, 111));
         MeuPerflBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -157,14 +193,14 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
                 MeuPerflBotaoActionPerformed(evt);
             }
         });
-        jPanel7.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 130, 50));
+        jPanel7.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 140, 50));
 
         jAlterarFoto.setBackground(new java.awt.Color(19, 81, 180));
         jAlterarFoto.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Ubuntu", 1, 22)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(220, 230, 240));
-        jLabel3.setText("Perfil");
+        jLabel3.setText("#Empresa");
         jAlterarFoto.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 30));
 
         jLabel4.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
@@ -476,8 +512,8 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel12, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel12, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPainelFundoLayout.setVerticalGroup(
@@ -499,21 +535,19 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 981, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 969, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 2500, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 1005, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(1489, Short.MAX_VALUE)))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jScrollBar1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 920, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -535,7 +569,10 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-        // TODO add your handling code here:
+        MeuPerfilEmpresa perfil = new MeuPerfilEmpresa();
+    perfil.setLocationRelativeTo(null);
+    perfil.setVisible(true);
+    this.dispose();
         }
         private void aplicarVisualModerno() {
             java.awt.Color azul = new java.awt.Color(19, 81, 180);
@@ -545,9 +582,9 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
             java.awt.Color texto = new java.awt.Color(40, 50, 65);
             java.awt.Color cinza = new java.awt.Color(120, 130, 145);
             java.awt.Color borda = new java.awt.Color(220, 226, 235);
-            jPanel2.setPreferredSize(new java.awt.Dimension(1300, 2000));
-            jPanel2.setMinimumSize(new java.awt.Dimension(1300, 2000));
-            jPanel2.setMaximumSize(new java.awt.Dimension(1300, 2000));
+            jPanel2.setPreferredSize(new java.awt.Dimension(986, 2000));
+            jPanel2.setMinimumSize(new java.awt.Dimension(986, 2000));
+            jPanel2.setMaximumSize(new java.awt.Dimension(986, 2000));
 
             java.awt.Font fonte = new java.awt.Font(
                 "Ubuntu", java.awt.Font.PLAIN, 13
@@ -921,6 +958,7 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JLabel jPerfil2;
+    private javax.swing.JScrollBar jScrollBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JTextField jTextField1;
