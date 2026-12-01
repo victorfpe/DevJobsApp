@@ -15,20 +15,42 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import dao.CandidaturaDao;
 /**
  *
  * @author f3l1p3
  */
 public class TelaVagas extends javax.swing.JFrame {
+    private modelo.Empresa empresaLogada;
+    private modelo.Candidato candidatoLogado;
+    
+    public TelaVagas() {
+    this((modelo.Empresa) null);
+}
+
+public TelaVagas(modelo.Empresa empresa) {
+    initComponents();
+
+    empresaLogada = empresa;
+    candidatoLogado = null;
+
+    aplicarVisualModerno();
+    carregarVagas();
+}
+
+public TelaVagas(modelo.Candidato candidato) {
+    initComponents();
+
+    candidatoLogado = candidato;
+    empresaLogada = null;
+
+    aplicarVisualModerno();
+    carregarVagas();
+}
 
     /**
      * Creates new form TelaVagas
      */
-    public TelaVagas() {
-        initComponents(); 
-        aplicarVisualModerno();
-        carregarVagas();
-    }
     
  private void carregarVagas() {
 
@@ -76,13 +98,53 @@ public class TelaVagas extends javax.swing.JFrame {
                 Box.createVerticalStrut(10)
         );
 
-        JLabel salario = new JLabel(
+       JPanel painelDireita = new JPanel();
+
+painelDireita.setBackground(Color.WHITE);
+painelDireita.setLayout(new javax.swing.BoxLayout(
+        painelDireita, javax.swing.BoxLayout.Y_AXIS
+));
+
+JLabel salario = new JLabel(
         String.format("Salário: R$ %.2f", vaga.getSalario())
 );
 
 salario.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
-cartao.add(salario, BorderLayout.EAST);
+javax.swing.JButton botaoCandidatar = new javax.swing.JButton("Candidatar-se");
+botaoCandidatar.addActionListener(e -> {
+
+    if (candidatoLogado == null) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Você precisa estar logado como candidato.");
+        return;
+    }
+
+    CandidaturaDao daoCandidatura = new CandidaturaDao();
+
+    boolean salvou = daoCandidatura.candidatar(
+            candidatoLogado.getId(),
+            vaga.getIdVaga()
+    );
+
+    if (salvou) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Candidatura realizada com sucesso!");
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Erro ao realizar candidatura.");
+    }
+});
+
+botaoCandidatar.setBackground(new Color(19, 81, 180));
+botaoCandidatar.setForeground(Color.WHITE);
+botaoCandidatar.setFocusPainted(false);
+
+painelDireita.add(salario);
+painelDireita.add(Box.createVerticalStrut(15));
+painelDireita.add(botaoCandidatar);
+
+cartao.add(painelDireita, BorderLayout.EAST);
     }
 
     Resultado.setText(vagas.size() + " vagas encontradas");
@@ -136,12 +198,14 @@ private void aplicarVisualModerno() {
     Resultado.setForeground(azulEscuro);
     TituloFiltros.setForeground(azulEscuro);
     
-estilizarBotaoMenu(jButton1, azulEscuro); // Início
-estilizarBotaoMenu(jButton3, azulEscuro); // Vagas
-estilizarBotaoMenu(jButton4, azul);       // Meu Perfil
-estilizarBotaoMenu(jButton5, azulEscuro); // Sair
+estilizarBotaoMenu(botaoInicio, azulEscuro); // Início
+estilizarBotaoMenu(botaoVagas, azul);       // Vagas
+estilizarBotaoMenu(BotaoMeuPerfil, azulEscuro); // Meu Perfil
+estilizarBotaoMenu(botaoSair, azulEscuro); // Sair
 
     javax.swing.JButton[] botoes = {
+        
+        
         btFiltrar, btnCandidatar, btnCandidatar1,
         btnCandidatar2, btnCandidatar3, btnCandidatar4
     };
@@ -224,10 +288,10 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        botaoInicio = new javax.swing.JButton();
+        botaoVagas = new javax.swing.JButton();
+        BotaoMeuPerfil = new javax.swing.JButton();
+        botaoSair = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -303,57 +367,72 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
         jLabel2.setText("<html>Conectando talentos<br>ao futuro da tecnologia</html>");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 34, 134, -1));
 
-        jButton1.setBackground(new java.awt.Color(12, 50, 111));
-        jButton1.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Inicio");
-        jButton1.setBorderPainted(false);
-        jButton1.setFocusPainted(false);
-        jButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jButton1.setMaximumSize(new java.awt.Dimension(83, 24));
-        jButton1.setMinimumSize(new java.awt.Dimension(83, 24));
-        jButton1.setPreferredSize(new java.awt.Dimension(83, 24));
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 130, 50));
-
-        jButton3.setBackground(new java.awt.Color(12, 50, 111));
-        jButton3.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("Vagas");
-        jButton3.setBorderPainted(false);
-        jButton3.setFocusPainted(false);
-        jButton3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jButton3.setMaximumSize(new java.awt.Dimension(91, 24));
-        jButton3.setMinimumSize(new java.awt.Dimension(91, 24));
-        jButton3.setPreferredSize(new java.awt.Dimension(91, 24));
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 130, 50));
-
-        jButton4.setBackground(new java.awt.Color(12, 50, 111));
-        jButton4.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("Meu Perfil");
-        jButton4.setBorderPainted(false);
-        jButton4.setFocusPainted(false);
-        jButton4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jButton4.setMaximumSize(new java.awt.Dimension(102, 24));
-        jButton4.setMinimumSize(new java.awt.Dimension(102, 24));
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 130, 50));
-
-        jButton5.setBackground(new java.awt.Color(19, 81, 180));
-        jButton5.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(255, 255, 255));
-        jButton5.setText("Sair");
-        jButton5.setBorderPainted(false);
-        jButton5.setFocusPainted(false);
-        jButton5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jButton5.setMaximumSize(new java.awt.Dimension(102, 102));
-        jButton5.setMinimumSize(new java.awt.Dimension(102, 102));
-        jButton5.setPreferredSize(new java.awt.Dimension(102, 102));
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
+        botaoInicio.setBackground(new java.awt.Color(12, 50, 111));
+        botaoInicio.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
+        botaoInicio.setForeground(new java.awt.Color(255, 255, 255));
+        botaoInicio.setText("Inicio");
+        botaoInicio.setBorderPainted(false);
+        botaoInicio.setFocusPainted(false);
+        botaoInicio.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        botaoInicio.setMaximumSize(new java.awt.Dimension(83, 24));
+        botaoInicio.setMinimumSize(new java.awt.Dimension(83, 24));
+        botaoInicio.setPreferredSize(new java.awt.Dimension(83, 24));
+        botaoInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
+                botaoInicioActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 130, 50));
+        jPanel2.add(botaoInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 130, 50));
+
+        botaoVagas.setBackground(new java.awt.Color(12, 50, 111));
+        botaoVagas.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
+        botaoVagas.setForeground(new java.awt.Color(255, 255, 255));
+        botaoVagas.setText("Vagas");
+        botaoVagas.setBorderPainted(false);
+        botaoVagas.setFocusPainted(false);
+        botaoVagas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        botaoVagas.setMaximumSize(new java.awt.Dimension(91, 24));
+        botaoVagas.setMinimumSize(new java.awt.Dimension(91, 24));
+        botaoVagas.setPreferredSize(new java.awt.Dimension(91, 24));
+        botaoVagas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                botaoVagasActionPerformed(evt);
+            }
+        });
+        jPanel2.add(botaoVagas, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 130, 50));
+
+        BotaoMeuPerfil.setBackground(new java.awt.Color(12, 50, 111));
+        BotaoMeuPerfil.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
+        BotaoMeuPerfil.setForeground(new java.awt.Color(255, 255, 255));
+        BotaoMeuPerfil.setText("Meu Perfil");
+        BotaoMeuPerfil.setBorderPainted(false);
+        BotaoMeuPerfil.setFocusPainted(false);
+        BotaoMeuPerfil.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BotaoMeuPerfil.setMaximumSize(new java.awt.Dimension(102, 24));
+        BotaoMeuPerfil.setMinimumSize(new java.awt.Dimension(102, 24));
+        BotaoMeuPerfil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotaoMeuPerfilActionPerformed(evt);
+            }
+        });
+        jPanel2.add(BotaoMeuPerfil, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 130, 50));
+
+        botaoSair.setBackground(new java.awt.Color(19, 81, 180));
+        botaoSair.setFont(new java.awt.Font("Liberation Sans", 0, 15)); // NOI18N
+        botaoSair.setForeground(new java.awt.Color(255, 255, 255));
+        botaoSair.setText("Sair");
+        botaoSair.setBorderPainted(false);
+        botaoSair.setFocusPainted(false);
+        botaoSair.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        botaoSair.setMaximumSize(new java.awt.Dimension(102, 102));
+        botaoSair.setMinimumSize(new java.awt.Dimension(102, 102));
+        botaoSair.setPreferredSize(new java.awt.Dimension(102, 102));
+        botaoSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                botaoSairActionPerformed(evt);
+            }
+        });
+        jPanel2.add(botaoSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 130, 50));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 130, 1123));
 
@@ -825,9 +904,9 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton5ActionPerformed
+    private void botaoSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSairActionPerformed
+    System.exit(0);
+    }//GEN-LAST:event_botaoSairActionPerformed
 
     private void campoBuscaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoBuscaActionPerformed
         // TODO add your handling code here:
@@ -852,6 +931,43 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
     private void btnCandidatar4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCandidatar4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCandidatar4ActionPerformed
+
+    private void botaoInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoInicioActionPerformed
+         if (empresaLogada != null) {
+
+        TelaPerfilEmpresa tela = new TelaPerfilEmpresa(empresaLogada);
+        tela.setLocationRelativeTo(null);
+        tela.setVisible(true);
+
+    } else {
+
+      TelaPerfil tela = new TelaPerfil(candidatoLogado);
+        tela.setLocationRelativeTo(null);
+        tela.setVisible(true);
+         }
+    this.dispose();
+    }//GEN-LAST:event_botaoInicioActionPerformed
+
+    private void botaoVagasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoVagasActionPerformed
+TelaVagas vagas = new TelaVagas(empresaLogada);
+vagas.setLocationRelativeTo(null);
+    vagas.setVisible(true);
+    this.dispose();    }//GEN-LAST:event_botaoVagasActionPerformed
+
+    private void BotaoMeuPerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoMeuPerfilActionPerformed
+  if (empresaLogada != null) {
+
+        MeuPerfilEmpresa perfil = new MeuPerfilEmpresa(empresaLogada);
+        perfil.setLocationRelativeTo(null);
+        perfil.setVisible(true);
+
+    } else {
+
+        MeuPerfilCandidato perfil = new MeuPerfilCandidato();
+        perfil.setLocationRelativeTo(null);
+        perfil.setVisible(true);
+    }
+    this.dispose();    }//GEN-LAST:event_BotaoMeuPerfilActionPerformed
 
     /**
      * @param args the command line arguments
@@ -889,8 +1005,12 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BotaoMeuPerfil;
     private javax.swing.JLabel Resultado;
     private javax.swing.JLabel TituloFiltros;
+    private javax.swing.JButton botaoInicio;
+    private javax.swing.JButton botaoSair;
+    private javax.swing.JButton botaoVagas;
     private javax.swing.JButton btFiltrar;
     private javax.swing.JButton btnCandidatar;
     private javax.swing.JButton btnCandidatar1;
@@ -904,10 +1024,6 @@ estilizarBotaoMenu(jButton5, azulEscuro); // Sair
     private javax.swing.JCheckBox chkPresencial1;
     private javax.swing.JComboBox<String> comboArea;
     private javax.swing.JComboBox<String> comboNivel;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

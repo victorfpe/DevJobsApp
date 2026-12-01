@@ -1355,12 +1355,14 @@ jPasswordField4.setText("");
     }// </editor-fold>//GEN-END:initComponents
 
     private void SairBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairBotaoActionPerformed
-        // TODO add your handling code here:
+    System.exit(0);
     }//GEN-LAST:event_SairBotaoActionPerformed
 
     private void InicioBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioBotaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_InicioBotaoActionPerformed
+    TelaLogin inicio = new TelaLogin();
+inicio.setLocationRelativeTo(null);
+inicio.setVisible(true);
+    this.dispose();    }//GEN-LAST:event_InicioBotaoActionPerformed
 
     private void VagasBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VagasBotaoActionPerformed
         TelaVagas vagas = new TelaVagas();
@@ -1370,7 +1372,10 @@ jPasswordField4.setText("");
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-       // TODO add your handling code here:
+        MeuPerfilCandidato perfil = new MeuPerfilCandidato();
+    perfil.setLocationRelativeTo(null);
+    perfil.setVisible(true);
+    this.dispose();
 }
     private void aplicarVisualModerno() {
     java.awt.Color azul = new java.awt.Color(19, 81, 180);

@@ -7,7 +7,11 @@
  *
  * @author f3l1p3
  */
+
+// Resposavel pela tela de edicao do perfil do candidato
+//Guardar os dados do profissional que realizou o login
 public class MeuPerfilEmpresa extends javax.swing.JFrame {
+    private modelo.Empresa empresaLogada;
 
     /**
      * Creates new form MeuPerfilEmpresa
@@ -15,11 +19,21 @@ public class MeuPerfilEmpresa extends javax.swing.JFrame {
 public MeuPerfilEmpresa() {
     initComponents();
     configurarRolagem();
+    aplicarVisualModerno();
+}
+
+ //Recebe os dados da empresa logado
+ //Guarda as informacoes da empresa cadastrado
+public MeuPerfilEmpresa(modelo.Empresa empresa) {
+    initComponents();
+    empresaLogada = empresa;
+    configurarRolagem();
+    aplicarVisualModerno();
 }
 
 private void configurarRolagem() {
 
-    jScrollBar1.setValues(0, 982, 0, 2000);
+    jScrollBar1.setValues(0, 982, 0, 1000);
 
     jScrollBar1.setUnitIncrement(20);
     jScrollBar1.setBlockIncrement(100);
@@ -129,9 +143,9 @@ private void configurarRolagem() {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel7.setBackground(new java.awt.Color(12, 50, 111));
-        jPanel7.setMaximumSize(new java.awt.Dimension(991, 1005));
-        jPanel7.setMinimumSize(new java.awt.Dimension(991, 1005));
-        jPanel7.setPreferredSize(new java.awt.Dimension(820, 920));
+        jPanel7.setMaximumSize(null);
+        jPanel7.setMinimumSize(null);
+        jPanel7.setPreferredSize(null);
         jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLogo5.setFont(new java.awt.Font("Ubuntu", 1, 20)); // NOI18N
@@ -144,7 +158,7 @@ private void configurarRolagem() {
         jmensagemlogo5.setText("<html>Conectando talentos<br>ao futuro da tecnologia</html>");
         jPanel7.add(jmensagemlogo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 140, 40));
 
-        SairBotao5.setBackground(new java.awt.Color(19, 81, 180));
+        SairBotao5.setBackground(new java.awt.Color(12, 50, 111));
         SairBotao5.setForeground(new java.awt.Color(255, 255, 255));
         SairBotao5.setText("     Sair");
         SairBotao5.setBorderPainted(false);
@@ -183,7 +197,7 @@ private void configurarRolagem() {
         });
         jPanel7.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 140, 50));
 
-        MeuPerflBotao.setBackground(new java.awt.Color(12, 50, 111));
+        MeuPerflBotao.setBackground(new java.awt.Color(19, 81, 180));
         MeuPerflBotao.setForeground(new java.awt.Color(255, 255, 255));
         MeuPerflBotao.setText("  Meu Perfil");
         MeuPerflBotao.setBorderPainted(false);
@@ -337,79 +351,41 @@ private void configurarRolagem() {
         jPanel10.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 110, -1));
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel11.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         CampoCurso.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 CampoCursoActionPerformed(evt);
             }
         });
+        jPanel11.add(CampoCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 102, 318, 30));
 
         jCurso.setFont(new java.awt.Font("Noto Sans", 0, 15)); // NOI18N
         jCurso.setText("E-mail *");
+        jPanel11.add(jCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 73, -1, -1));
 
         jFormacaoehabilidades.setFont(new java.awt.Font("Ubuntu", 1, 16)); // NOI18N
         jFormacaoehabilidades.setForeground(new java.awt.Color(12, 50, 111));
         jFormacaoehabilidades.setText("Contato");
+        jPanel11.add(jFormacaoehabilidades, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 6, 500, 25));
 
         j3.setBackground(new java.awt.Color(255, 255, 255));
         j3.setForeground(new java.awt.Color(255, 255, 255));
         j3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagem/contact-round.png"))); // NOI18N
         j3.setOpaque(true);
+        jPanel11.add(j3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 0, -1, 31));
 
         jTexto.setFont(new java.awt.Font("Ubuntu", 0, 11)); // NOI18N
         jTexto.setForeground(new java.awt.Color(153, 153, 153));
         jTexto.setText("Informacoes sobre contato");
+        jPanel11.add(jTexto, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 37, 500, 15));
 
         jCurso1.setFont(new java.awt.Font("Noto Sans", 0, 15)); // NOI18N
         jCurso1.setText("Telefone *");
+        jPanel11.add(jCurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 73, -1, -1));
 
         jFormattedTextField2.setText("(  ) _____-____");
-
-        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
-        jPanel11.setLayout(jPanel11Layout);
-        jPanel11Layout.setHorizontalGroup(
-            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel11Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel11Layout.createSequentialGroup()
-                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel11Layout.createSequentialGroup()
-                                .addComponent(j3)
-                                .addGap(2, 2, 2)
-                                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTexto, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jFormacaoehabilidades, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(jCurso))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
-                        .addComponent(CampoCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jCurso1)
-                            .addComponent(jFormattedTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(759, 759, 759))))
-        );
-        jPanel11Layout.setVerticalGroup(
-            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
-                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel11Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jFormacaoehabilidades, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(j3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jTexto, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21)
-                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCurso)
-                    .addComponent(jCurso1))
-                .addGap(8, 8, 8)
-                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(CampoCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jFormattedTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(380, 380, 380))
-        );
+        jPanel11.add(jFormattedTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 102, 318, 30));
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
         jPanel12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -536,30 +512,33 @@ private void configurarRolagem() {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jScrollBar1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 920, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 920, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void SairBotao5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairBotao5ActionPerformed
-        // TODO add your handling code here:
+    System.exit(0);
     }//GEN-LAST:event_SairBotao5ActionPerformed
 
     private void InicioBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioBotaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_InicioBotaoActionPerformed
+ TelaPerfilEmpresa inicio = new TelaPerfilEmpresa(empresaLogada);
+inicio.setLocationRelativeTo(null);
+inicio.setVisible(true);
+    this.dispose();    }//GEN-LAST:event_InicioBotaoActionPerformed
 
     private void VagasBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VagasBotaoActionPerformed
         TelaVagas vagas = new TelaVagas();
@@ -569,243 +548,188 @@ private void configurarRolagem() {
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-        MeuPerfilEmpresa perfil = new MeuPerfilEmpresa();
+       MeuPerfilEmpresa perfil = new MeuPerfilEmpresa(empresaLogada);
     perfil.setLocationRelativeTo(null);
     perfil.setVisible(true);
     this.dispose();
         }
-        private void aplicarVisualModerno() {
-            java.awt.Color azul = new java.awt.Color(19, 81, 180);
-            java.awt.Color azulEscuro = new java.awt.Color(12, 50, 111);
-            java.awt.Color fundo = new java.awt.Color(245, 247, 251);
-            java.awt.Color branco = java.awt.Color.WHITE;
-            java.awt.Color texto = new java.awt.Color(40, 50, 65);
-            java.awt.Color cinza = new java.awt.Color(120, 130, 145);
-            java.awt.Color borda = new java.awt.Color(220, 226, 235);
-            jPanel2.setPreferredSize(new java.awt.Dimension(986, 2000));
-            jPanel2.setMinimumSize(new java.awt.Dimension(986, 2000));
-            jPanel2.setMaximumSize(new java.awt.Dimension(986, 2000));
+        
+        //Personalizacao e Aparencia
 
-            java.awt.Font fonte = new java.awt.Font(
-                "Ubuntu", java.awt.Font.PLAIN, 13
-            );
-            java.awt.Font fonteNegrito = new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 13
-            );
+private void aplicarVisualModerno() {
 
-            getContentPane().setBackground(fundo);
-            setTitle("DevJobs - Cadastro de Perfil");
+    java.awt.Color azul = new java.awt.Color(19, 81, 180);
+    java.awt.Color azulEscuro = new java.awt.Color(12, 50, 111);
+    java.awt.Color fundo = new java.awt.Color(245, 247, 251);
+    java.awt.Color branco = java.awt.Color.WHITE;
+    java.awt.Color texto = new java.awt.Color(40, 50, 65);
+    java.awt.Color cinza = new java.awt.Color(120, 130, 145);
+    java.awt.Color borda = new java.awt.Color(220, 226, 235);
 
-            jScrollPane1.setBorder(null);
-            jScrollPane1.getViewport().setBackground(fundo);
-            jPanel2.setBackground(azulEscuro);
-            jPainelFundo.setBackground(fundo);
+    java.awt.Font fonte = new java.awt.Font(
+        "Ubuntu", java.awt.Font.PLAIN, 13
+    );
 
-            jLogo.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 21
-            ));
-            jLogo.setForeground(branco);
+    java.awt.Font fonteNegrito = new java.awt.Font(
+        "Ubuntu", java.awt.Font.BOLD, 13
+    );
 
-            jmensagemlogo.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.PLAIN, 11
-            ));
-            jmensagemlogo.setForeground(
-                new java.awt.Color(195, 210, 235)
-            );
+    setTitle("DevJobs - Perfil da Empresa");
 
-            estilizarBotaoMenu(InicioBotao, azulEscuro);
-            estilizarBotaoMenu(VagasBotao, azulEscuro);
-            estilizarBotaoMenu(MeuPerflBotao, azul);
-            estilizarBotaoMenu(SairBotao, azulEscuro);
+    getContentPane().setBackground(fundo);
 
-            jAlterarFoto.setBackground(azul);
-            jLabel3.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 23
-            ));
-            jLabel4.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.PLAIN, 12
-            ));
+    // Painéis principais
+    jPanel7.setBackground(azulEscuro);
+    jPainelFundo.setBackground(fundo);
+    jAlterarFoto.setBackground(azul);
 
-            jLabel3.setForeground(branco);
-            jLabel4.setForeground(new java.awt.Color(225, 235, 250));
+    // Logo
+    jLogo5.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 21));
+    jLogo5.setForeground(branco);
 
-            estilizarCartao(jPanel6, borda);
-            estilizarCartao(jPanel1, borda);
-            estilizarCartao(jPanel5, borda);
-            estilizarCartao(jPanel4, borda);
+    jmensagemlogo5.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 11));
+    jmensagemlogo5.setForeground(new java.awt.Color(195, 210, 235));
 
-            jLabel28.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
-            jLabel28.setForeground(azulEscuro);
+    // Cabeçalho
+    jLabel3.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 23));
+    jLabel3.setForeground(branco);
 
-            jLabel29.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.PLAIN, 11
-            ));
-            jLabel29.setForeground(cinza);
+    jLabel4.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 12));
+    jLabel4.setForeground(new java.awt.Color(225, 235, 250));
 
-            jLabel6.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
+    // Menu lateral
+    estilizarBotaoMenu(InicioBotao, azulEscuro);
+    estilizarBotaoMenu(VagasBotao, azulEscuro);
+    estilizarBotaoMenu(MeuPerflBotao, azul);
+    estilizarBotaoMenu(SairBotao5, azulEscuro);
 
-            jLabel6.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
-            jLabel6.setForeground(azulEscuro);
+    // Cartões
+    estilizarCartao(jPanel10, borda);
+    estilizarCartao(jPanel1, borda);
+    estilizarCartao(jPanel11, borda);
+    estilizarCartao(jPanel12, borda);
 
-            jPerfil.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
-            jPerfil.setForeground(azulEscuro);
+    jPanel8.setBackground(branco);
 
-            jFormacaoehabilidades.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
-            jFormacaoehabilidades.setForeground(azulEscuro);
+    // Títulos dos cartões
+    jLabel6.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 17));
+    jLabel6.setForeground(azulEscuro);
 
-            jLabel7.setForeground(cinza);
-            jTexto.setForeground(cinza);
-            jTexto2.setForeground(cinza);
+    jPerfil2.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 17));
+    jPerfil2.setForeground(azulEscuro);
 
-            javax.swing.JLabel[] rotulos = {
-                jLabel8, jLabel9, jLabel10, jLabel11, jLabel12,
-                jLabel13, jLabel14, jLabel15, jLabel16, jLabel17,
-                jLabel18, jLabel19, jLabel20, jLabel21, jLabel22,
-                jCurso, jEnsino, Escolaridade, jLinguagemP, Links,
-                CampoResumo, jProfissional, jTipo, jinteresse,
-                jCargoDesejado,
-                jLabel32, jLabel37, jLabel38
-            };
+    jFormacaoehabilidades.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 17));
+    jFormacaoehabilidades.setForeground(azulEscuro);
 
-            for (javax.swing.JLabel rotulo : rotulos) {
-                rotulo.setFont(fonteNegrito);
-                if (rotulo != jLabel8 && rotulo != jLabel9) {
-                    rotulo.setForeground(texto);
-                }
-            }
+    jFormacaoehabilidades1.setFont(new java.awt.Font("Ubuntu", java.awt.Font.BOLD, 17));
+    jFormacaoehabilidades1.setForeground(azulEscuro);
 
-            javax.swing.JTextField[] campos = {
-                CampoCurso, CampoEnsino, CampoGit, CampoLinkedin,
-                CampoCargoDesejado, jTextField1, jTextField3,
-                jTextField4, jTextField5, jTextField6,
-                jTextField7, jTextField8, jTextField9
-            };
+    // Descrições menores
+    jLabel7.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 11));
+    jTexto.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 11));
+    jTexto1.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 11));
+    jTexto4.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 11));
 
-            for (javax.swing.JTextField campo : campos) {
-                campo.setFont(fonte);
-                campo.setForeground(texto);
-                campo.setBackground(branco);
-                campo.setBorder(
-                    javax.swing.BorderFactory.createCompoundBorder(
-                        javax.swing.BorderFactory.createLineBorder(borda),
-                        javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
-                    )
-                );
-            }
+    jLabel7.setForeground(cinza);
+    jTexto.setForeground(cinza);
+    jTexto1.setForeground(cinza);
+    jTexto4.setForeground(cinza);
 
-            jFormattedTextField1.setFont(fonte);
-            jFormattedTextField2.setFont(fonte);
+    // Rótulos dos campos
+    javax.swing.JLabel[] rotulos = {
+        jLabel16, jLabel17, jLabel18, jLabel20,
+        jLabel26, jLabel21, jLabel22,
+        jLabel10, jLabel11, jLabel14, jLabel13,
+        jCurso, jCurso1, jCurso2
+    };
 
-            javax.swing.JFormattedTextField[] formatados = {
-                jFormattedTextField1, jFormattedTextField2,
-                jFormattedTextField3, jFormattedTextField4
-            };
+    for (javax.swing.JLabel rotulo : rotulos) {
+        rotulo.setFont(fonteNegrito);
+        rotulo.setForeground(texto);
+    }
 
-            for (javax.swing.JFormattedTextField campo : formatados) {
-                campo.setForeground(texto);
-                campo.setBackground(branco);
-                campo.setBorder(
-                    javax.swing.BorderFactory.createCompoundBorder(
-                        javax.swing.BorderFactory.createLineBorder(borda),
-                        javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
-                    )
-                );
-            }
+    jLabel9.setFont(new java.awt.Font("Ubuntu", java.awt.Font.PLAIN, 10));
+    jLabel9.setForeground(cinza);
 
-            // Listas de seleção
-            javax.swing.JComboBox<?>[] combos = {
-                CampoEscolaridade, CampoProfissional, CampoTipo,
-                Campointeresse, jComboBox1, jComboBox2
-            };
+    jLabel12.setFont(fonte);
+    jLabel12.setForeground(texto);
 
-            for (javax.swing.JComboBox<?> combo : combos) {
-                combo.setFont(fonte);
-                combo.setBackground(branco);
-                combo.setForeground(texto);
-            }
+    // Campos de texto
+    javax.swing.JTextField[] campos = {
+        CampoCurso,
+        jTextField1,
+        jTextField3,
+        jTextField5,
+        jTextField7,
+        jTextField8,
+        jTextField9,
+        jTextField10,
+        jTextField11
+    };
 
-            // Resumo profissional
-            jTextArea1.setFont(fonte);
-            jTextArea1.setForeground(texto);
-            jTextArea1.setBackground(branco);
-            jTextArea1.setLineWrap(true);
-            jTextArea1.setWrapStyleWord(true);
-            jResumo.setBorder(
-                javax.swing.BorderFactory.createLineBorder(borda)
-            );
+    for (javax.swing.JTextField campo : campos) {
+        campo.setFont(fonte);
+        campo.setForeground(texto);
+        campo.setBackground(branco);
 
-            // Lista de linguagens
-            jList2.setFont(fonte);
-            jList2.setForeground(texto);
-            jList2.setBackground(branco);
-            jList2.setSelectionBackground(azul);
-            jList2.setSelectionForeground(branco);
-            CampoLinguagem.setBorder(
-                javax.swing.BorderFactory.createLineBorder(borda)
-            );
+        campo.setBorder(
+            javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(borda),
+                javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
+            )
+        );
+    }
 
-            // Botões de ação
-            estilizarBotaoPrincipal(SalvaContinuarBotao, azul);
-            estilizarBotaoSecundario(CancelarBotao, borda, texto);
-            estilizarBotaoSecundario(AdicionarBotao, borda, azulEscuro);
-            estilizarBotaoSecundario(jButton5, borda, azulEscuro);
+    // Campos formatados
+    javax.swing.JFormattedTextField[] formatados = {
+        jFormattedTextField1,
+        jFormattedTextField2,
+        jFormattedTextField4
+    };
 
-            // Indicador 1 - Dados de Acesso
-            jLabel47.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 13
-            ));
+    for (javax.swing.JFormattedTextField campo : formatados) {
+        campo.setFont(fonte);
+        campo.setForeground(texto);
+        campo.setBackground(branco);
 
-            jLabel47.setHorizontalAlignment(
-                javax.swing.SwingConstants.CENTER
-            );
+        campo.setBorder(
+            javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(borda),
+                javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
+            )
+        );
+    }
 
-            jLabel47.setBackground(branco);
-            jLabel47.setForeground(azulEscuro);
+    // Combo de seleção
+    jComboBox2.setFont(fonte);
+    jComboBox2.setBackground(branco);
+    jComboBox2.setForeground(texto);
 
-            // Identificadores das etapas
-            jLabel33.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 13
-            ));
-            jLabel33.setHorizontalAlignment(
-                javax.swing.SwingConstants.CENTER
-            );
-            jLabel33.setBackground(branco);
-            jLabel33.setForeground(azulEscuro);
+    // Descrição da empresa
+    TextDescricao.setFont(fonte);
+    TextDescricao.setForeground(texto);
+    TextDescricao.setBackground(branco);
+    TextDescricao.setLineWrap(true);
+    TextDescricao.setWrapStyleWord(true);
 
-            j2.setFont(fonteNegrito);
-            j2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-            j2.setBackground(branco);
-            j2.setForeground(azulEscuro);
+    jScrollPane1.setBorder(
+        javax.swing.BorderFactory.createLineBorder(borda)
+    );
 
-            j3.setFont(fonteNegrito);
-            j3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-            j3.setBackground(branco);
-            j3.setForeground(azulEscuro);
+    jScrollPane1.getViewport().setBackground(branco);
 
-            // Identificadores do GitHub e LinkedIn
-            LogoGit.setForeground(branco);
-            LogoGit.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-            LogoLinkedin.setForeground(branco);
-            LogoLinkedin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    // Botões
+    estilizarBotaoPrincipal(SalvaContinuarBotao1, azul);
 
-            // Ajuste visual dos painéis
-            jPanel6.setBackground(branco);
-            jPanel1.setBackground(branco);
-            jPanel5.setBackground(branco);
-            jPanel4.setBackground(branco);
-            revalidate();
-            repaint();
-        }
+    estilizarBotaoSecundario(CancelarBotao1, borda, texto);
+    estilizarBotaoSecundario(jButton5, borda, azulEscuro);
+    estilizarBotaoSecundario(jButton1, borda, azulEscuro);
+
+    revalidate();
+    repaint();
+}
+
+
 
         private void estilizarCartao(
             javax.swing.JPanel painel, java.awt.Color borda) {
@@ -869,7 +793,7 @@ private void configurarRolagem() {
     }//GEN-LAST:event_CampoCursoActionPerformed
 
     private void SalvaContinuarBotao1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalvaContinuarBotao1ActionPerformed
-        salvarEmpresa();
+       // salvarEmpresa();
     }//GEN-LAST:event_SalvaContinuarBotao1ActionPerformed
 
     /**

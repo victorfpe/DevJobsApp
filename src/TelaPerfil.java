@@ -4,6 +4,8 @@
  */
 
 import modelo.Candidato;
+import dao.CandidaturaDao;
+
 
 /**
  *
@@ -12,15 +14,21 @@ import modelo.Candidato;
 public class TelaPerfil extends javax.swing.JFrame {
     private javax.swing.Timer timerRolagem;
     private javax.swing.JScrollPane scrollPerfil;
+    private Candidato candidatoLogado;
 
     /**
      * Creates new form TelaPerfil
      */
-   public TelaPerfil() {
+  public TelaPerfil(Candidato candidato) {
     initComponents();
+
+    this.candidatoLogado = candidato;
+
     this.setEnabled(true);
     aplicarVisualModerno();
     configurarRolagem();
+    preencherDados(candidato);CandidaturaDao dao = new CandidaturaDao();
+    jTable1.setModel(dao.listarCandidaturas(candidatoLogado.getId()));
     
 }
 
@@ -121,14 +129,14 @@ public class TelaPerfil extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        setMinimumSize(new java.awt.Dimension(1300, 1800));
-        setPreferredSize(new java.awt.Dimension(1300, 1800));
+        setFocusTraversalPolicyProvider(true);
+        setMinimumSize(new java.awt.Dimension(990, 1800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel2.setBackground(new java.awt.Color(12, 50, 111));
-        jPanel2.setMaximumSize(new java.awt.Dimension(1300, 2500));
-        jPanel2.setMinimumSize(new java.awt.Dimension(1300, 2500));
-        jPanel2.setPreferredSize(new java.awt.Dimension(1300, 2500));
+        jPanel2.setMaximumSize(new java.awt.Dimension(1000, 1800));
+        jPanel2.setMinimumSize(new java.awt.Dimension(1000, 1800));
+        jPanel2.setPreferredSize(new java.awt.Dimension(1000, 1800));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLogo.setFont(new java.awt.Font("Ubuntu", 1, 20)); // NOI18N
@@ -154,7 +162,7 @@ public class TelaPerfil extends javax.swing.JFrame {
                 SairBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(SairBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 130, 50));
+        jPanel2.add(SairBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 140, 50));
 
         InicioBotao.setBackground(new java.awt.Color(12, 50, 111));
         InicioBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -166,7 +174,7 @@ public class TelaPerfil extends javax.swing.JFrame {
                 InicioBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 130, 50));
+        jPanel2.add(InicioBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 140, 50));
 
         VagasBotao.setBackground(new java.awt.Color(12, 50, 111));
         VagasBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -178,7 +186,7 @@ public class TelaPerfil extends javax.swing.JFrame {
                 VagasBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 130, 50));
+        jPanel2.add(VagasBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 140, 50));
 
         MeuPerflBotao.setBackground(new java.awt.Color(12, 50, 111));
         MeuPerflBotao.setForeground(new java.awt.Color(255, 255, 255));
@@ -190,10 +198,11 @@ public class TelaPerfil extends javax.swing.JFrame {
                 MeuPerflBotaoActionPerformed(evt);
             }
         });
-        jPanel2.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 130, 50));
+        jPanel2.add(MeuPerflBotao, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 140, 50));
 
         jPainelFundo.setBackground(new java.awt.Color(255, 255, 255));
-        jPainelFundo.setPreferredSize(new java.awt.Dimension(1000, 1800));
+        jPainelFundo.setMinimumSize(new java.awt.Dimension(822, 1500));
+        jPainelFundo.setPreferredSize(new java.awt.Dimension(1000, 1500));
         jPainelFundo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -571,10 +580,10 @@ public class TelaPerfil extends javax.swing.JFrame {
 
         jPanel10.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 790, 110));
 
-        jPainelFundo.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 1047, 806, 390));
+        jPainelFundo.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 1050, 806, 280));
         jPainelFundo.add(jScrollBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(812, 6, -1, 1203));
 
-        jPanel2.add(jPainelFundo, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, 830, 2300));
+        jPanel2.add(jPainelFundo, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, 830, 1500));
 
         jAlterarFoto.setBackground(new java.awt.Color(19, 81, 180));
         jAlterarFoto.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -591,32 +600,38 @@ public class TelaPerfil extends javax.swing.JFrame {
 
         jPanel2.add(jAlterarFoto, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 10, 1150, 80));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -10, -1, 2510));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -10, -1, 1800));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void SairBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairBotaoActionPerformed
-        // TODO add your handling code here:
+    System.exit(0);
     }//GEN-LAST:event_SairBotaoActionPerformed
 
     private void InicioBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioBotaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_InicioBotaoActionPerformed
+    TelaPerfil inicio = new TelaPerfil(candidatoLogado);
+    inicio.setLocationRelativeTo(null);
+    inicio.setVisible(true);
+    this.dispose();    }//GEN-LAST:event_InicioBotaoActionPerformed
 
     private void VagasBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VagasBotaoActionPerformed
-        TelaVagas vagas = new TelaVagas();
+        TelaVagas vagas = new TelaVagas(candidatoLogado);
         vagas.setLocationRelativeTo(null);
         vagas.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-        // TODO add your handling code here:
-        }
+    
+        MeuPerfilCandidato perfil = new MeuPerfilCandidato();
+    perfil.setLocationRelativeTo(null);
+    perfil.setVisible(true);
+    this.dispose();
+}
         private void aplicarVisualModerno() {
             
-              // PALETA DE CORES DEVJOBS
+              // CORES DEVJOBS
     java.awt.Color azul = new java.awt.Color(19, 81, 180);
     java.awt.Color azulEscuro = new java.awt.Color(12, 50, 111);
     java.awt.Color fundo = new java.awt.Color(245, 247, 251);
@@ -947,19 +962,11 @@ private void animarRolagem(int destino) {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new TelaPerfil().setVisible(true);
+                new TelaLogin().setVisible(true);
             }
         });
     }
     
-    public TelaPerfil(Candidato candidato) {
-    initComponents();
-    this.setEnabled(true);
-    aplicarVisualModerno();
-    configurarRolagem();
-
-    preencherDados(candidato);
-}
 
     private void preencherDados(Candidato candidato) {
 

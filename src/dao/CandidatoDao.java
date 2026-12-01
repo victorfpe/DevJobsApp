@@ -107,9 +107,11 @@ public class CandidatoDao {
 
         ResultSet resultado = comando.executeQuery();
 
-        if (resultado.next()) {
+       if (resultado.next()) {
 
-            Candidato candidato = new Candidato();
+    Candidato candidato = new Candidato();
+
+    candidato.setId(resultado.getInt("id"));
 
             candidato.setNome(resultado.getString("nome"));
             candidato.setCpf(resultado.getString("cpf"));

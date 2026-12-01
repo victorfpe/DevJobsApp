@@ -1,4 +1,4 @@
-/*
+/*es
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
@@ -7,15 +7,28 @@
  *
  * @author f3l1p3
  */
-public class MeuPerfilCandidato extends javax.swing.JFrame {
 
+// Resposavel pela tela de edicao do perfil do candidato
+//Guardar os dados do profissional que realizou o login
+public class MeuPerfilCandidato extends javax.swing.JFrame {
+private modelo.Candidato candidatoLogado;
     /**
      * Creates new form MeuPerfilCandidato
      */
     public MeuPerfilCandidato() {
-        initComponents();
-         configurarRolagem();
- }
+    this(null);
+}
+
+    //Recebe os dados do candidato logado
+    //Guarda o candidado cadastrado
+public MeuPerfilCandidato(modelo.Candidato candidatoLogado) {
+    initComponents();
+
+    this.candidatoLogado = candidatoLogado;
+
+    configurarRolagem();
+    aplicarVisualModerno();
+}
     
 
 
@@ -143,14 +156,11 @@ private void configurarRolagem() {
         jLabel33 = new javax.swing.JLabel();
         jFormattedTextField3 = new javax.swing.JFormattedTextField();
         jFormattedTextField4 = new javax.swing.JFormattedTextField();
-        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel2.setBackground(new java.awt.Color(12, 50, 111));
-        jPanel2.setMaximumSize(new java.awt.Dimension(1300, 982));
-        jPanel2.setMinimumSize(new java.awt.Dimension(1300, 982));
-        jPanel2.setPreferredSize(new java.awt.Dimension(1300, 982));
+        jPanel2.setPreferredSize(new java.awt.Dimension(1300, 2500));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         jPanel2.add(jScrollBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 80, -1, 1220));
 
@@ -508,9 +518,6 @@ private void configurarRolagem() {
         jFormattedTextField4.setText("_____-___");
         jPanel1.add(jFormattedTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 210, 100, 30));
 
-        jButton1.setText("Editar Perfil");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 110, -1));
-
         javax.swing.GroupLayout jPainelFundoLayout = new javax.swing.GroupLayout(jPainelFundo);
         jPainelFundo.setLayout(jPainelFundoLayout);
         jPainelFundoLayout.setHorizontalGroup(
@@ -548,12 +555,13 @@ private void configurarRolagem() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void SairBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairBotaoActionPerformed
-        // TODO add your handling code here:
+    System.exit(0);
     }//GEN-LAST:event_SairBotaoActionPerformed
 
     private void InicioBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioBotaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_InicioBotaoActionPerformed
+    TelaPerfil inicio = new TelaPerfil(candidatoLogado);    inicio.setLocationRelativeTo(null);
+    inicio.setVisible(true);
+    this.dispose();    }//GEN-LAST:event_InicioBotaoActionPerformed
 
     private void VagasBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VagasBotaoActionPerformed
         TelaVagas vagas = new TelaVagas();
@@ -563,8 +571,12 @@ private void configurarRolagem() {
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-        // TODO add your handling code here:
+MeuPerfilCandidato perfil = new MeuPerfilCandidato(candidatoLogado);    perfil.setLocationRelativeTo(null);
+    perfil.setVisible(true);
+    this.dispose();
         }
+    
+        //Personalizacao e Aparencia
         private void aplicarVisualModerno() {
             java.awt.Color azul = new java.awt.Color(19, 81, 180);
             java.awt.Color azulEscuro = new java.awt.Color(12, 50, 111);
@@ -587,8 +599,6 @@ private void configurarRolagem() {
             getContentPane().setBackground(fundo);
             setTitle("DevJobs - Cadastro de Perfil");
 
-            jScrollPane1.setBorder(null);
-            jScrollPane1.getViewport().setBackground(fundo);
             jPanel2.setBackground(azulEscuro);
             jPainelFundo.setBackground(fundo);
 
@@ -620,20 +630,11 @@ private void configurarRolagem() {
             jLabel3.setForeground(branco);
             jLabel4.setForeground(new java.awt.Color(225, 235, 250));
 
-            estilizarCartao(jPanel6, borda);
             estilizarCartao(jPanel1, borda);
             estilizarCartao(jPanel5, borda);
             estilizarCartao(jPanel4, borda);
 
-            jLabel28.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 17
-            ));
-            jLabel28.setForeground(azulEscuro);
-
-            jLabel29.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.PLAIN, 11
-            ));
-            jLabel29.setForeground(cinza);
+       
 
             jLabel6.setFont(new java.awt.Font(
                 "Ubuntu", java.awt.Font.BOLD, 17
@@ -665,7 +666,6 @@ private void configurarRolagem() {
                 jCurso, jEnsino, Escolaridade, jLinguagemP, Links,
                 CampoResumo, jProfissional, jTipo, jinteresse,
                 jCargoDesejado,
-                jLabel32, jLabel37, jLabel38
             };
 
             for (javax.swing.JLabel rotulo : rotulos) {
@@ -678,7 +678,7 @@ private void configurarRolagem() {
             javax.swing.JTextField[] campos = {
                 CampoCurso, CampoEnsino, CampoGit, CampoLinkedin,
                 CampoCargoDesejado, jTextField1, jTextField3,
-                jTextField4, jTextField5, jTextField6,
+                jTextField5, jTextField6,
                 jTextField7, jTextField8, jTextField9
             };
 
@@ -751,18 +751,7 @@ private void configurarRolagem() {
             estilizarBotaoSecundario(AdicionarBotao, borda, azulEscuro);
             estilizarBotaoSecundario(jButton5, borda, azulEscuro);
 
-            // Indicador 1 - Dados de Acesso
-            jLabel47.setFont(new java.awt.Font(
-                "Ubuntu", java.awt.Font.BOLD, 13
-            ));
-
-            jLabel47.setHorizontalAlignment(
-                javax.swing.SwingConstants.CENTER
-            );
-
-            jLabel47.setBackground(branco);
-            jLabel47.setForeground(azulEscuro);
-
+           
             // Identificadores das etapas
             jLabel33.setFont(new java.awt.Font(
                 "Ubuntu", java.awt.Font.BOLD, 13
@@ -790,7 +779,6 @@ private void configurarRolagem() {
             LogoLinkedin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
             // Ajuste visual dos painéis
-            jPanel6.setBackground(branco);
             jPanel1.setBackground(branco);
             jPanel5.setBackground(branco);
             jPanel4.setBackground(branco);
@@ -924,7 +912,6 @@ private void configurarRolagem() {
     private javax.swing.JLabel j2;
     private javax.swing.JLabel j3;
     private javax.swing.JPanel jAlterarFoto;
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jCargoDesejado;
     private javax.swing.JComboBox<String> jComboBox1;

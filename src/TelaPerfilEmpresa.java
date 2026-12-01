@@ -495,23 +495,28 @@ carregarMinhasVagas();
     }// </editor-fold>//GEN-END:initComponents
 
     private void SairBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairBotaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_SairBotaoActionPerformed
+System.exit(0);    }//GEN-LAST:event_SairBotaoActionPerformed
 
     private void InicioBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InicioBotaoActionPerformed
-        // TODO add your handling code here:
+       TelaPerfilEmpresa inicio = new TelaPerfilEmpresa(empresaLogada);
+inicio.setLocationRelativeTo(null);
+inicio.setVisible(true);
+this.dispose();
     }//GEN-LAST:event_InicioBotaoActionPerformed
 
     private void VagasBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VagasBotaoActionPerformed
-        TelaVagas vagas = new TelaVagas();
-        vagas.setLocationRelativeTo(null);
-        vagas.setVisible(true);
+        TelaVagas vagas = new TelaVagas(empresaLogada);
+    vagas.setLocationRelativeTo(null);
+    vagas.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_VagasBotaoActionPerformed
 
     private void MeuPerflBotaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MeuPerflBotaoActionPerformed
-        // TODO add your handling code here:
-        }
+  MeuPerfilEmpresa perfil = new MeuPerfilEmpresa(empresaLogada);
+    perfil.setLocationRelativeTo(null);
+    perfil.setVisible(true);
+    this.dispose();
+}
         private void aplicarVisualModerno() {
     // PALETA DE CORES DEVJOBS
     java.awt.Color azul = new java.awt.Color(19, 81, 180);
@@ -592,9 +597,9 @@ carregarMinhasVagas();
     }
 
     // MENU ATIVO
-    InicioBotao.setBackground(azulEscuro);
+    InicioBotao.setBackground(azul);
     VagasBotao.setBackground(azulEscuro);
-    MeuPerflBotao.setBackground(azul);
+    MeuPerflBotao.setBackground(azulEscuro);
     SairBotao.setBackground(azulEscuro);
 
     // CABEÇALHO PRINCIPAL

@@ -9,6 +9,7 @@ package modelo;
  * @author f3l1p3
  */
 public class Candidato {
+    private int id;
      private String nome;
     private String cpf;
     private String nascimento;
@@ -249,6 +250,14 @@ public String getSenha() {
 
 public void setSenha(String senha) {
     this.senha = senha;
+}
+
+public int getId() {
+    return id;
+}
+
+public void setId(int id) {
+    this.id = id;
 }
 
 }
